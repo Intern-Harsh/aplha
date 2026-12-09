@@ -50,7 +50,11 @@ export default function App() {
   const [entry, setEntry] = useState(arrival.entry),
     [revealed, setRevealed] = useState(!arrival.entry)
   const handoff = useMotionValue(0)
-  const headerPosition = useTransform(handoff, [0, 0.82], ['-101%', '0%'])
+  const headerPosition = useTransform(
+    handoff,
+    [0, 0.027, 0.087, 0.338, 0.53, 0.697, 0.908],
+    ['-101%', '-99%', '-83%', '-35%', '-18%', '-8%', '0%']
+  )
   const pagePosition = useTransform(
     handoff,
     (v) => `translate3d(0, calc((100dvh - var(--entry-header)) * ${1 - v}), 0)`

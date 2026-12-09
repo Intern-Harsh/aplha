@@ -425,7 +425,7 @@ export const events = [
 ].map((event) => ({ minTeam: 1, status: 'Sold Out', venue: tba, desk: eventDesk[event.id] || [], ...event }))
 
 export const eventById = Object.fromEntries(events.map((event) => [event.id, event]))
-export const featured = events.slice(0, 4)
+export const featured = ['robo-race', 'build-your-web', 'robo-sumo', 'code-battle'].map((id) => eventById[id])
 export const money = (amount) => (amount == null ? tba : `₹${amount.toLocaleString('en-IN')}`)
 export const teamLabel = (event) => (event.maxTeam === 1 ? 'Solo' : `${event.minTeam}–${event.maxTeam}`)
 export function clock(time) {

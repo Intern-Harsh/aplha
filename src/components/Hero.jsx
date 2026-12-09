@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { useMotionPreference } from '../useMotionPreference'
+import { touchPress } from '../touchPress'
 import { ArrowRight, BedDouble, CalendarDays, ChevronDown, Crosshair } from 'lucide-react'
 import { contact, featured, festivalStart } from '../data/eventsData'
 import EventIcon from './EventIcon'
@@ -98,7 +99,7 @@ export default function Hero({ entered, onEvent, onNavigate, accommodation, setA
     hidden: { opacity: 0, y: reduced ? 0 : 10 },
     visible: { opacity: 1, y: 0, transition: { duration: reduced ? 0 : 0.36, ease: [0.22, 1, 0.36, 1] } },
   }
-  const labels = ['Speed', 'Coding', 'Combat', 'Web dev']
+  const labels = ['Speed', 'Web dev', 'Combat', 'Coding']
   return (
     <section id="home" aria-labelledby="home-title" className="hero">
       <div className="hero-frame container-lab">
@@ -184,7 +185,7 @@ export default function Hero({ entered, onEvent, onNavigate, accommodation, setA
           </div>
           <div className="featured-grid">
             {featured.map((event, i) => (
-              <button className="featured-card" key={event.id} onClick={() => onEvent(event)}>
+              <button className="featured-card" key={event.id} {...touchPress} onClick={() => onEvent(event)}>
                 <span className="featured-meta">
                   <span className="eyebrow">
                     0{i + 1} · {labels[i]}

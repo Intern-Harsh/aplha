@@ -115,11 +115,11 @@ summary {
     background-color 120ms ease;
 }
 @media (hover: hover) {
-  :where(.primary-button, .outline-button, .featured-card, .event-card):hover {
+  :where(.primary-button, .outline-button):hover {
     translate: -2px -2px;
   }
 }
-:where(.primary-button, .outline-button, .featured-card, .event-card):active {
+:where(.primary-button, .outline-button):active {
   translate: 2px 2px;
 }
 button:disabled {
@@ -588,7 +588,8 @@ svg {
   justify-content: space-between;
   gap: 18px;
   min-height: clamp(95px, 7.4vw, 140px);
-  background: var(--surface);
+  background-color: var(--tile-fill, var(--surface));
+  color: var(--tile-ink, var(--ink));
   border: 1px solid var(--line);
   box-shadow: 3px 3px 0 var(--shadow);
   padding: clamp(10px, 1vw, 20px);
@@ -602,7 +603,7 @@ svg {
   gap: 6px;
 }
 .featured-meta .eyebrow {
-  color: var(--muted);
+  color: var(--tile-ink, var(--muted));
   font-size: clamp(9px, 0.73vw, 13px);
 }
 .featured-name strong {
@@ -621,8 +622,43 @@ svg {
   color: var(--accent-ink);
   box-shadow: 2px 2px var(--shadow);
 }
-.featured-card:hover {
-  box-shadow: 5px 5px var(--shadow);
+:is(.featured-card, .event-card):is(:focus-visible, :active, [data-touch-pressed]) {
+  --tile-fill: var(--accent);
+  --tile-ink: var(--accent-ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+:is(.featured-card, .event-card)[data-touch-pressed] {
+  transition-duration: 0s;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.featured-card, .event-card):hover {
+    --tile-fill: var(--accent);
+    --tile-ink: var(--accent-ink);
+    box-shadow: 2px 2px 0 var(--shadow);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.featured-card, .event-card):focus-visible {
+    animation: tile-settle 250ms ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.featured-card, .event-card):hover {
+      animation: tile-settle 250ms ease-out;
+    }
+  }
+  :is(.featured-card, .event-card):is(:active, [data-touch-pressed]) {
+    animation: none;
+    scale: 0.965;
+  }
+}
+@keyframes tile-settle {
+  0%,
+  100% {
+    scale: 1;
+  }
+  42% {
+    scale: 0.965;
+  }
 }
 @media (min-width: 1810px) {
   .hero-art {

@@ -28,8 +28,8 @@ The deployable directory is `dist/`. Configure the static host to serve `index.h
 
 | Area | Implementation |
 | --- | --- |
-| Entry | A half-second counter dissolves into the sky. The title rises through the cloud, then the pilot and scout arrive from opposite sides before the choices appear. **Let’s Enter** launches the pilot and lifts the homepage into view. **Fly Around** banks right, fades to charcoal and replays the flight. Tab goes straight to the choices; reduced motion uses still artwork. |
-| Festival directory | All 19 events, four featured shortcuts, track filters, live search, rules, fees, team sizes, prize pools and coordinator contacts. The poster wall includes the 19 published posters; both robotics rulebooks are available as PDFs. |
+| Entry | A half-second counter dissolves into the sky. The title rises through the cloud; the pilot and scout arrive, settle and hover. The two choices appear in sequence. **Let’s Enter** fires the jets and lifts the live homepage over the skyline. **Fly Around** banks right, trails exhaust offscreen and fades back to the counter. Each choice lights on hover or keyboard focus and flashes at the point of activation. Tab skips the approach; reduced motion uses still artwork. |
+| Festival directory | All 19 events, four featured shortcuts, track filters, live search, rules, fees, team sizes, prize pools and coordinator contacts. Featured and directory tiles take the theme accent on hover, focus or touch. The poster wall includes the 19 published posters; both robotics rulebooks are available as PDFs. |
 | Program | Two keyboard-operable day tabs, with sessions grouped by track and ordered by campus-local time. The directory, timeline, global search and event details use the same event records. |
 | Registration | User-initiated multi-event form with inline validation, team-size checks against **every** selection, a unique pass ID and saved-pass retrieval. The pass and footer contain the participant WhatsApp link. No initial WhatsApp or registration dialog. |
 | Bonus controls | Persistent Swiss Tech-Lab / Obsidian & Maker Amber themes; `Ctrl+K` or `Cmd+K` global search; optional sound effects and six festival music tracks, silent by default. |
@@ -51,13 +51,13 @@ Edit **`src/data/eventsData.js`** to update availability, prices, rules, contact
 | Path | Purpose |
 | --- | --- |
 | `src/App.jsx` | Entry state, navigation and deep links, shared dialogs, theme, vault and accessibility handoffs. |
-| `src/components/LandingEntry.jsx`, `FlightActors.jsx` | Interactive entry timeline and responsive flight paths, sampled from the 24 fps reference. Two small 2D canvases draw the pilot and drone independently of the live HTML controls. |
+| `src/components/LandingEntry.jsx`, `FlightActors.jsx`, `src/data/flightFrames.json` | The source frame drives the camera, title, buttons, both actors and the page reveal. Each atlas entry records the two sprites’ bounds and their positions in the 1280 × 720 film. Two small 2D canvases draw the appropriate 24 fps poses, including a forward hover loop and both complete exits. |
 | `src/components/Hero.jsx`, `Navbar.jsx` | Homepage handoff, responsive hero, countdown, accommodation popover and navigation. |
 | `src/components/EventsSection.jsx`, `EventModal.jsx`, `GlobalSearchModal.jsx`, `ScheduleSection.jsx` | Browsing, official poster archive, event rules, cross-site search and timetable. |
 | `src/components/RegistrationModal.jsx` | Validation, local persistence and confirmation passes. |
 | `src/components/TreasureHunt.jsx`, `SponsorsTeamFAQ.jsx`, `Footer.jsx`, `RoboBotHead.jsx` | Game, people, FAQ, contact, Easter eggs and local assistant. |
 | `src/styles/` | Theme tokens, responsive layouts, Tailwind utilities, flight choreography and dialog styles. |
-| `public/media/` | Optimized transparent WebP layers from the supplied film and hero mockup. All interface text is rendered in HTML. The source MP4 and mockup screenshots are not shipped. |
+| `src/assets/flight/`, `public/media/` | The four motion atlases are fingerprinted with the build so their frame coordinates stay in sync after updates. The sky, reduced-motion stills and hero artwork are local WebPs. Text and buttons are live HTML; the source MP4 is not shipped. |
 | `public/posters/`, `public/rulebooks/`, `public/crew/`, `public/audio/` | Published RoboFiesta resources. Posters, crew portraits and music are fetched only when used. |
 
 **Stack:** React 19, Vite 7, Tailwind CSS 4, Motion for React (`motion/react`) and Lucide React. Space Grotesk, Plus Jakarta Sans and JetBrains Mono are bundled as local variable WOFF2 fonts. No WebGL runtime or external font service is required.

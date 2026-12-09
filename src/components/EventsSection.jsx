@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { useMotionPreference } from '../useMotionPreference'
+import { touchPress } from '../touchPress'
 import { ArrowLeft, ArrowRight, Images, Search, X } from 'lucide-react'
 import { events, matchesEvent, money, teamLabel, tracks } from '../data/eventsData'
 import EventIcon from './EventIcon'
@@ -14,7 +15,12 @@ function Diagram({ event }) {
         <path d="M56 2v67M5 35h103" strokeDasharray="2 4" />
       </g>
       {event.id === 'robo-race' ? (
-        <g stroke="currentColor" strokeWidth="1.7" fill="var(--surface)" strokeLinejoin="round">
+        <g
+          stroke="currentColor"
+          strokeWidth="1.7"
+          fill="var(--tile-fill, var(--surface))"
+          strokeLinejoin="round"
+        >
           <path d="m15 43 23-12 36 4 21 11-21 12-45-5z" />
           <path d="m31 35 12-15 27 2 11 15-15 9z" />
           <path d="m46 23 21 2 8 10-19-2zM42 24l8 10-13-2z" />
@@ -31,9 +37,7 @@ function Diagram({ event }) {
           ))}
         </g>
       ) : (
-        <g color="var(--ink)">
-          <EventIcon id={event.id} x="32" y="10" width="48" height="48" strokeWidth={1.15} />
-        </g>
+        <EventIcon id={event.id} x="32" y="10" width="48" height="48" strokeWidth={1.15} />
       )}
     </svg>
   )
@@ -156,6 +160,7 @@ export default function EventsSection({ onEvent, onPosters }) {
             <motion.button
               className="event-card"
               key={event.id}
+              {...touchPress}
               layout={reduced ? false : 'position'}
               layoutDependency={`${track}:${query}`}
               transition={{ layout: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
