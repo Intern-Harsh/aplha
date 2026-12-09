@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F4F2ED" />
+    <meta
+      name="description"
+      content="Explore all 19 challenges, plan your two-day schedule and meet the makers of RoboFiesta'26, December 9–10 at RVITM, Bengaluru."
+    />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <title>RoboFiesta’26 — RVITM Bengaluru · 9–10 Dec</title>
+    <script>
+      if (location.pathname !== '/' || location.hash) document.documentElement.dataset.directEntry = ''
+      try {
+        if (localStorage.getItem('rf26:theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
+    <style>
+      html {
+        background: #f4f2ed;
+      }
+      html[data-theme='dark'] {
+        background: #0d1014;
+      }
+      body {
+        margin: 0;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        background: #141619;
+        color: #fff;
+        display: grid;
+        place-items: center;
+      }
+      html[data-direct-entry] #boot {
+        display: none;
+      }
+      .counter-frame {
+        --tick: #9ea3a2;
+        box-sizing: border-box;
+        width: 2.05em;
+        text-align: center;
+        padding: 0.1em 0;
+        font: 650 clamp(40px, 6.5vw, 90px)/1.25 var(--mono, ui-monospace, monospace);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.07em;
+        background:
+          linear-gradient(var(--tick), var(--tick)) top left / 7px 1px,
+          linear-gradient(var(--tick), var(--tick)) top left / 1px 7px,
+          linear-gradient(var(--tick), var(--tick)) top right / 7px 1px,
+          linear-gradient(var(--tick), var(--tick)) top right / 1px 7px,
+          linear-gradient(var(--tick), var(--tick)) bottom left / 7px 1px,
+          linear-gradient(var(--tick), var(--tick)) bottom left / 1px 7px,
+          linear-gradient(var(--tick), var(--tick)) bottom right / 7px 1px,
+          linear-gradient(var(--tick), var(--tick)) bottom right / 1px 7px;
+        background-repeat: no-repeat;
+      }
+    </style>
+    <noscript
+      ><style>
+        #boot {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot" role="status" aria-label="Loading RoboFiesta">
+        <span class="counter-frame" aria-hidden="true">00</span>
+      </div>
+    </div>
+    <noscript
+      >Enable JavaScript to explore the festival, or contact robofiesta.rvitm@rvei.edu.in for event
+      information.</noscript
+    >
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
